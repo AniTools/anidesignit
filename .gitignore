@@ -1,2 +1,5 @@
 .DS_Store
 .netlify/
+
+# Local design files (email signature etc.) — not published
+print/
