@@ -552,7 +552,11 @@ const toolsLine = (tools: string[]) => tools.slice(0, 4).join(' · ');
   dots.forEach((d, i) => d.addEventListener('click', () => goTo(i)));
 
   document.querySelectorAll<HTMLElement>('[data-goto]').forEach((el) =>
-    el.addEventListener('click', () => goTo(Number(el.dataset.goto)))
+    el.addEventListener('click', () => {
+      goTo(Number(el.dataset.goto));
+      /* On phones there's no track to slide — scroll the page to the section. */
+      if (isMobile()) sections[current].scrollIntoView({ behavior: 'smooth' });
+    })
   );
 
   navLinks.forEach((a) =>
