@@ -16,7 +16,7 @@ export default defineConfig({
   site: 'https://anidesignit.com',
   output: 'static',
   ...(isDev ? { adapter: node({ mode: 'standalone' }) } : {}),
-  integrations: [markdoc(), sitemap(), ...(isDev ? [react(), keystatic()] : [])],
+  integrations: [markdoc(), sitemap({ filter: (page) => !page.includes('/thank-you') }), ...(isDev ? [react(), keystatic()] : [])],
   image: {
     domains: ['firebasestorage.googleapis.com', 'res.cloudinary.com', 'images.unsplash.com'],
   },

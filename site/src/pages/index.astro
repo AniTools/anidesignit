@@ -654,6 +654,8 @@ const toolsLine = (tools: string[]) => tools.slice(0, 4).join(' · ');
       if (!res.ok) throw new Error(String(res.status));
       form.reset();
       setStatus(true, 'Thank you — I’ll be in touch soon.');
+      // The thank-you page is what Google Ads counts as a lead.
+      window.location.assign('/thank-you/');
     } catch {
       const link = document.querySelector<HTMLAnchorElement>('[data-email-link]');
       const fallback = link ? `${link.dataset.user}@${link.dataset.host}` : 'the form above';
